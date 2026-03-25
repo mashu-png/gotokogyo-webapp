@@ -1,4 +1,7 @@
 // components/Testimonials.tsx
+'use client'
+import WhileViewAnimation from "@/utils/WhileViewAnimation";
+import { motion } from "motion/react";
 
 export default function Testimonials() {
     const ViewObjects = {
@@ -23,27 +26,34 @@ export default function Testimonials() {
         `],
     }
 
+    const AnimationDelayTime:number = 0.15;
+
 
   return (
-    <section className=" bg-gray-100 text-black p-20">
-        <div className="px-6 text-center">
-            <div className="flex justify-center items-center m-5 mb-10 shadow shadow-amber-200">
-                <h2 className="text-5xl font-bold">{ViewObjects.Sectiontitle}</h2>
-            </div>
+    <section className=" bg-gray-100 text-black">
+        <div className="px-6 text-center p-10">
+            <motion.div initial={{scale:0}} whileInView={{scale:1,transition:{duration:0.1,delay:AnimationDelayTime}}} className="flex justify-center items-center m-5 shadow ">
+                <motion.h2 initial={{scale:0}} whileInView={{scale:1,transition:{duration:0.1,delay:AnimationDelayTime}}} className="text-5xl font-bold">{ViewObjects.Sectiontitle}</motion.h2>
+            </motion.div>
         </div>
-        <div className="inline-flex itemns-center justify-between mx-auto container">
-            <div className="border-black border h-50 text-center pt-5">
-                <h1 className="font-bold text-2xl">{ViewObjects.consumerTitle[0]}</h1>
-                <div className="flex-col mt-5 m-2.5 p-2.5">
-                    <p>{ViewObjects.consumerText[0]}</p>
+        <div className="inline md:inline lg:inline-flex itemns-center mt-5 space-y-5 lg:space-y-0 lg:space-x-5">
+            <WhileViewAnimation>
+                <div className="bg-amber-100 rounded-xl h-[100vm] text-center m-5 p-5">
+                    <motion.h1 initial={{scale:0}} whileInView={{scale:1, transition:{duration:0.15,delay:AnimationDelayTime}}} className="font-bold text-2xl">{ViewObjects.consumerTitle[0]}</motion.h1>
+                    <motion.div initial={{scale:0}} whileInView={{scale:1, transition:{duration:0.2,delay:AnimationDelayTime}}} className="flex-col mt-5 m-2.5 p-2.5">
+                        <p>{ViewObjects.consumerText[0]}</p>
+                    </motion.div>
                 </div>
-            </div>
-            <div className="border-black border h-50 text-center pt-5">
-                <h1 className="font-bold text-2xl">{ViewObjects.consumerTitle[1]}</h1>
-                <div className="flex-col mt-5 m-2.5 p-2.5">
-                    <p>{ViewObjects.consumerText[0]}</p>
+            </WhileViewAnimation>
+            <WhileViewAnimation>
+                <div className="bg-amber-100 rounded-xl h-[100vm] text-center m-5 p-5">
+                    <motion.h1 initial={{scale:0}} whileInView={{scale:1, transition:{duration:0.15,delay:AnimationDelayTime}}} className="font-bold text-2xl">{ViewObjects.consumerTitle[1]}</motion.h1>
+                    <motion.div initial={{scale:0}} whileInView={{scale:1,transition:{duration:0.2,delay:AnimationDelayTime}}} className="flex-col mt-5 m-2.5 p-2.5">
+                        <p>{ViewObjects.consumerText[0]}</p>
+                    </motion.div>
                 </div>
-            </div>
+            </WhileViewAnimation>
+            
         </div>
     </section>
   );
